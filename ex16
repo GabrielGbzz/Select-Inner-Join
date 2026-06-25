@@ -1,0 +1,7 @@
+SELECT Suppliers.SupplierName
+FROM Suppliers
+JOIN Products
+ON Suppliers.SupplierID = Products.SupplierID
+JOIN OrderDetails
+ON Products.ProductID = OrderDetails.ProductID
+WHERE OrderDetails.OrderID IS NULL;

@@ -1,0 +1,11 @@
+SELECT Suppliers.SupplierName, Suppliers.City, Orders.OrderDate
+FROM Suppliers
+INNER JOIN Products
+ON Suppliers.SupplierID = Products.SupplierID
+JOIN OrderDetails
+ON Products.ProductID = OrderDetails.ProductID
+JOIN Orders
+ON OrderDetails.OrderID = Orders.OrderID
+JOIN Shippers
+ON Orders.ShipperID = Shippers.ShipperID
+WHERE Shippers.ShipperName = 'United Package';
